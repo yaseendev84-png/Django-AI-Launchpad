@@ -1,0 +1,10 @@
+{% extends 'launchpad/base.html' %}
+{% block title %}New Campaign | AI Business Launchpad{% endblock %}
+{% block content %}
+<header class="page-intro"><span class="eyebrow">01 / CLIENT BRIEF</span><h1>Tell us about the business.</h1><p>Everything starts with real details. The campaign uses this information, so avoid made-up prices or promises.</p></header>
+<div class="create-layout"><section class="surface form-panel"><div class="form-top"><h2>Business brief</h2><span class="small-tag">~2 minutes</span></div>
+<form method="post">{% csrf_token %}{% if form.non_field_errors %}<div class="error-box">{{ form.non_field_errors }}</div>{% endif %}
+<div class="field-grid">{% for field in form %}<div class="field {% if field.name == 'description' or field.name == 'mode' %}field-wide{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<small class="error">{{ field.errors }}</small>{% endif %}</div>{% endfor %}</div>
+<div class="form-actions"><button class="btn btn-primary btn-big" type="submit">✦ Generate my campaign →</button><p>Demo mode works without an API key. Live CrewAI uses Groq and may take longer.</p></div></form></section>
+<aside><div class="surface help-panel"><span class="eyebrow">START WITH A SAMPLE</span><h3>Try a real-looking client brief</h3><p>These are fictional classroom businesses. Their details are pre-filled for a quick demonstration.</p><a class="sample" href="?sample=bakery"><span>🍰</span><div><strong>Sweet Crumbs Bakery</strong><small>Birthday cakes · Karachi</small></div><span>↗</span></a><a class="sample" href="?sample=salon"><span>✂</span><div><strong>Glow & Go Studio</strong><small>Hair & beauty · Lahore</small></div><span>↗</span></a><a class="sample" href="?sample=academy"><span>🎓</span><div><strong>FutureSpark Academy</strong><small>Python classes · Islamabad</small></div><span>↗</span></a></div><div class="surface tip-panel"><span>✦</span><h3>What happens next?</h3><p>Analyst → Strategist → Copywriter → Django page. You'll see the saved campaign, each agent's notes, and a working customer inquiry form.</p></div></aside></div>
+{% endblock %}
